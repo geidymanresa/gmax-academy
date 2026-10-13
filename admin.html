@@ -343,11 +343,16 @@
     <!-- REPORTES -->
     <section id="view-reportes" class="view" style="display:none;">
       <div class="page-head">
-        <div><h1>Reportes</h1><p>Filtra por fechas y busca personas — usuarios registrados, compradores y leads.</p></div>
+        <div><h1>Reportes</h1><p>Filtra por fechas el tránsito de la página y busca personas — usuarios registrados, compradores y leads.</p></div>
       </div>
 
       <div class="card" style="padding:22px 24px;">
         <div class="card-head" style="padding:0 0 14px;"><h3>📅 Filtrar por rango de fechas</h3></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <button class="btn btn-ghost btn-sm" type="button" id="repPresetToday">Hoy</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="repPreset5d">Últimos 5 días</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="repPreset30d">Último mes</button>
+        </div>
         <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:18px;">
           <div class="form-row" style="margin-bottom:0;"><label>Desde</label><input type="date" id="repDateFrom"></div>
           <div class="form-row" style="margin-bottom:0;"><label>Hasta</label><input type="date" id="repDateTo"></div>
@@ -355,12 +360,14 @@
           <button class="btn btn-ghost" id="repDateClearBtn" type="button">Limpiar</button>
         </div>
         <div class="stats-grid" style="margin-bottom:0;">
+          <div class="stat-card"><div class="label">Visitas a la página</div><div class="value" id="repPageViews">—</div></div>
+          <div class="stat-card"><div class="label">Agregados al carrito</div><div class="value" id="repAddToCart">—</div></div>
           <div class="stat-card"><div class="label">Cursos creados</div><div class="value" id="repCourses">—</div></div>
           <div class="stat-card"><div class="label">Inscripciones</div><div class="value" id="repEnrollments">—</div></div>
           <div class="stat-card"><div class="label">Usuarios registrados</div><div class="value" id="repUsers">—</div></div>
           <div class="stat-card"><div class="label">Leads capturados</div><div class="value" id="repLeadsCount">—</div></div>
         </div>
-        <p style="font-size:12px;color:var(--slate);margin-top:12px;" id="repDateHint">Sin fechas seleccionadas se muestra el total histórico.</p>
+        <p style="font-size:12px;color:var(--slate);margin-top:12px;" id="repDateHint">Sin fechas seleccionadas se muestra el total histórico. "Último mes" son los últimos 30 días, no el mes de calendario.</p>
       </div>
 
       <div class="card" style="padding:22px 24px;">
@@ -839,6 +846,27 @@ document.getElementById('repDateClearBtn').addEventListener('click', ()=>{
   runDateFilter();
 });
 
+// ---- Atajos de rango (Hoy / Últimos 5 días / Último mes) ----
+// Para "saber el tránsito real que está teniendo la página", en vez de
+// escribir las fechas a mano cada vez. Siguen llenando los mismos campos
+// Desde/Hasta de toda la vida, así que el botón "Buscar" manual sigue
+// funcionando igual para un rango específico cualquiera.
+function fmtDateInput(d){
+  const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,'0'), day = String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+function applyRepPreset(daysBack){
+  const to = new Date();
+  const from = new Date();
+  from.setDate(from.getDate() - daysBack);
+  document.getElementById('repDateFrom').value = fmtDateInput(from);
+  document.getElementById('repDateTo').value = fmtDateInput(to);
+  runDateFilter();
+}
+document.getElementById('repPresetToday').addEventListener('click', ()=> applyRepPreset(0));
+document.getElementById('repPreset5d').addEventListener('click', ()=> applyRepPreset(4));
+document.getElementById('repPreset30d').addEventListener('click', ()=> applyRepPreset(29));
+
 async function runDateFilter(){
   const from = document.getElementById('repDateFrom').value;
   const to = document.getElementById('repDateTo').value;
@@ -846,7 +874,7 @@ async function runDateFilter(){
   if (from || to){
     hint.textContent = `Mostrando resultados ${from ? 'desde ' + from : ''}${from && to ? ' ' : ''}${to ? 'hasta ' + to : ''}.`;
   } else {
-    hint.textContent = 'Sin fechas seleccionadas se muestra el total histórico.';
+    hint.textContent = 'Sin fechas seleccionadas se muestra el total histórico. "Último mes" son los últimos 30 días, no el mes de calendario.';
   }
 
   const fromISO = from ? new Date(from + 'T00:00:00').toISOString() : null;
@@ -856,14 +884,18 @@ async function runDateFilter(){
   let enrollQ = sb.from('enrollments').select('*', {count:'exact', head:true});
   let usersQ = sb.from('profiles').select('*', {count:'exact', head:true});
   let leadsQ = sb.from('leads').select('*', {count:'exact', head:true});
-  if (fromISO){ coursesQ = coursesQ.gte('created_at', fromISO); enrollQ = enrollQ.gte('starts_at', fromISO); usersQ = usersQ.gte('created_at', fromISO); leadsQ = leadsQ.gte('created_at', fromISO); }
-  if (toISO){ coursesQ = coursesQ.lte('created_at', toISO); enrollQ = enrollQ.lte('starts_at', toISO); usersQ = usersQ.lte('created_at', toISO); leadsQ = leadsQ.lte('created_at', toISO); }
+  let pageViewQ = sb.from('analytics_events').select('*', {count:'exact', head:true}).eq('event_type','page_view');
+  let addToCartQ = sb.from('analytics_events').select('*', {count:'exact', head:true}).eq('event_type','add_to_cart');
+  if (fromISO){ coursesQ = coursesQ.gte('created_at', fromISO); enrollQ = enrollQ.gte('starts_at', fromISO); usersQ = usersQ.gte('created_at', fromISO); leadsQ = leadsQ.gte('created_at', fromISO); pageViewQ = pageViewQ.gte('created_at', fromISO); addToCartQ = addToCartQ.gte('created_at', fromISO); }
+  if (toISO){ coursesQ = coursesQ.lte('created_at', toISO); enrollQ = enrollQ.lte('starts_at', toISO); usersQ = usersQ.lte('created_at', toISO); leadsQ = leadsQ.lte('created_at', toISO); pageViewQ = pageViewQ.lte('created_at', toISO); addToCartQ = addToCartQ.lte('created_at', toISO); }
 
-  const [coursesRes, enrollRes, usersRes, leadsRes] = await Promise.all([coursesQ, enrollQ, usersQ, leadsQ]);
+  const [coursesRes, enrollRes, usersRes, leadsRes, pageViewRes, addToCartRes] = await Promise.all([coursesQ, enrollQ, usersQ, leadsQ, pageViewQ, addToCartQ]);
   document.getElementById('repCourses').textContent = coursesRes.count ?? 0;
   document.getElementById('repEnrollments').textContent = enrollRes.count ?? 0;
   document.getElementById('repUsers').textContent = usersRes.count ?? 0;
   document.getElementById('repLeadsCount').textContent = leadsRes.count ?? 0;
+  document.getElementById('repPageViews').textContent = pageViewRes.count ?? 0;
+  document.getElementById('repAddToCart').textContent = addToCartRes.count ?? 0;
 }
 
 document.getElementById('repSearchBtn').addEventListener('click', runPersonSearch);
