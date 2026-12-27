@@ -80,6 +80,7 @@
   /* OVERVIEW GRID */
   .overview{background:var(--bg);padding-top:70px;}
   .overview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:stretch;}
+  .overview-single{max-width:640px;margin:0 auto;}
   .ov-card{background:var(--white);border-radius:16px;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 24px -16px rgba(18,41,79,.1);}
   .ov-head{padding:18px 20px;}
   .ov-head.navy{background:var(--navy);color:#fff;}
@@ -123,6 +124,7 @@
   .course-body p{font-size:14px;color:var(--slate);margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
   .course-meta{display:flex;gap:16px;margin-bottom:18px;font-size:12.5px;color:var(--slate);}
   .course-meta b{color:var(--navy);}
+  .course-meta .meta-soon{color:var(--gold-dark);font-weight:600;}
   .course-foot{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--line);margin-top:auto;}
   .price{font-family:'Sora',sans-serif;font-weight:800;font-size:23px;color:var(--navy);}
   .price span{font-size:13px;color:var(--slate);font-weight:400;}
@@ -135,7 +137,7 @@
   .freebies{background:var(--navy);color:#fff;}
   .freebies .sec-head h2{color:#fff;}
   .freebies .sec-head p{color:#B7C2DA;}
-  .free-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .free-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,320px));gap:20px;}
   .free-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:24px;transition:background .2s;}
   .free-card:hover{background:rgba(255,255,255,.08);}
   .free-card .fi{width:40px;height:40px;border-radius:10px;background:var(--gold);display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
@@ -220,6 +222,9 @@
   .magazine-text h3{font-size:26px;font-weight:800;color:var(--navy);margin-bottom:4px;}
   .magazine-text .role{display:block;font-family:'Sora',sans-serif;font-size:12.5px;font-weight:700;color:var(--gold-dark);text-transform:uppercase;letter-spacing:.05em;margin-bottom:16px;}
   .magazine-text p{font-size:15px;color:var(--slate);line-height:1.8;margin-bottom:14px;}
+  .founder-proof{display:flex;gap:12px;align-items:flex-start;margin-top:6px;padding:16px 18px;background:#FFF8E6;border-left:4px solid var(--gold);border-radius:10px;}
+  .founder-proof svg{flex:none;margin-top:2px;}
+  .founder-proof p{font-size:14.5px;color:var(--ink);line-height:1.6;margin:0;}
   @media(max-width:760px){ .magazine-layout{grid-template-columns:1fr;} .magazine-photo{aspect-ratio:16/10;} }
   .team-card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;gap:18px;}
   .team-photo{width:72px;height:72px;flex:none;border-radius:16px;background:linear-gradient(160deg,var(--blue-light),var(--navy));display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:800;font-size:22px;color:#fff;}
@@ -352,6 +357,7 @@
     <a href="#nosotros">Nosotros</a>
     <a href="#catalogo">Cursos</a>
     <a href="#recursos">Recursos Gratis</a>
+    <a href="#materiales">Materiales</a>
     <a href="#equipo">Equipo</a>
     <a href="#videos">Videos</a>
     <a href="https://partners.xcelsolutions.com/gmax" target="_blank" title="Cursos de pre-licencia y educación continua con nuestro partner XCEL Solutions">XCEL Solutions ↗</a>
@@ -405,32 +411,31 @@
   </div>
 </section>
 
+<section class="team" id="equipo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Sobre tu instructora</div>
+      <h2>Quién está detrás de GMAX Academy</h2>
+      <p>La misma persona que dirige una agencia de seguros real en Texas.</p>
+    </div>
+    <div class="magazine-layout">
+      <div class="magazine-photo" style="background-image:url('geidy-photo.jpg');"></div>
+      <div class="magazine-text">
+        <h3>Geidy Manresa</h3>
+        <span class="role">Fundadora, CEO &amp; Instructora Principal</span>
+        <p>Hola, soy Geidy Manresa, fundadora y CEO de GMAX All Insurance y creadora de GMAX Insurance Academy. Creé esta plataforma 100% en español para ayudarte a crecer en la industria de los seguros. Aquí aprenderás desde cómo obtener tu licencia hasta cómo crear tu propia agencia y comenzar tu carrera en esta industria con el pie derecho.</p>
+        <p>Todo el contenido está basado en experiencia real y enfocado en ayudarte a desarrollarte como un agente profesional. Estoy emocionada de acompañarte en este proceso y ayudarte a dar el primer y los siguientes pasos en tu carrera dentro de la industria de seguros.</p>
+        <div class="founder-proof">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D69A1C" stroke-width="2.2"><path d="M12 2 3 7v5c0 5 4 8 9 9 5-1 9-4 9-9V7l-9-5Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <p><b>Yo misma estudié con este mismo método, en español, y aprobé mi examen de P&amp;C a la primera — después de solo 2 semanas de estudio.</b> Por eso sé que funciona: no es teoría, es el camino que yo recorrí primero.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="overview">
-  <div class="wrap overview-grid">
-
-    <div class="ov-card">
-      <div class="ov-head navy"><h3>Catálogo de Cursos</h3><span>Encuentra el curso ideal para ti</span></div>
-      <div class="ov-body">
-        <ul class="ov-list" id="ovCoursesList"><li style="color:var(--slate);font-size:12.5px;">Cargando...</li></ul>
-        <a href="#catalogo" class="btn btn-gold btn-sm">Ver todos los cursos</a>
-      </div>
-    </div>
-
-    <div class="ov-card">
-      <div class="ov-head gold"><h3>Descargables Gratuitos</h3><span>Recursos que impulsan tu aprendizaje</span></div>
-      <div class="ov-body">
-        <ul class="ov-list" id="ovResourcesList"><li style="color:var(--slate);font-size:12.5px;">Cargando...</li></ul>
-        <a href="#recursos" class="btn btn-primary btn-sm">Ver descargables</a>
-      </div>
-    </div>
-
-    <div class="ov-card">
-      <div class="ov-head navy"><h3>Materiales de Pago</h3><span>Recursos listos para usar</span></div>
-      <div class="ov-body">
-        <ul class="ov-list" id="ovMaterialsList"><li style="color:var(--slate);font-size:12.5px;">Cargando...</li></ul>
-        <a href="#materiales" class="btn btn-gold btn-sm">Ver materiales</a>
-      </div>
-    </div>
+  <div class="wrap overview-single">
 
     <div class="ov-card">
       <div class="ov-head navy"><h3>¿Qué es GMAX Academy?</h3><span>Formación con propósito</span></div>
@@ -512,25 +517,6 @@
     </div>
     <div class="video-sub-cta">
       <a href="https://www.youtube.com/@gmaxallinsurance" target="_blank">▶ Suscríbete a nuestro canal ↗</a>
-    </div>
-  </div>
-</section>
-
-<section class="team" id="equipo">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Sobre tu instructora</div>
-      <h2>Quién está detrás de GMAX Academy</h2>
-      <p>La misma persona que dirige una agencia de seguros real en Texas.</p>
-    </div>
-    <div class="magazine-layout">
-      <div class="magazine-photo" style="background-image:url('geidy-photo.jpg');"></div>
-      <div class="magazine-text">
-        <h3>Geidy Manresa</h3>
-        <span class="role">Fundadora, CEO &amp; Instructora Principal</span>
-        <p>Hola, soy Geidy Manresa, fundadora y CEO de GMAX All Insurance y creadora de GMAX Insurance Academy. Creé esta plataforma 100% en español para ayudarte a crecer en la industria de los seguros. Aquí aprenderás desde cómo obtener tu licencia hasta cómo crear tu propia agencia y comenzar tu carrera en esta industria con el pie derecho.</p>
-        <p>Todo el contenido está basado en experiencia real y enfocado en ayudarte a desarrollarte como un agente profesional. Estoy emocionada de acompañarte en este proceso y ayudarte a dar el primer y los siguientes pasos en tu carrera dentro de la industria de seguros.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -858,6 +844,10 @@
       const { count: chCount } = await sb.from('chapters').select('*', {count:'exact', head:true}).eq('course_id', c.id);
       const { data: lessonRows } = await sb.from('lessons').select('id, chapters!inner(course_id)').eq('chapters.course_id', c.id);
       const lessonCount = lessonRows ? lessonRows.length : 0;
+      const hasCurriculum = (chCount ?? 0) > 0 || lessonCount > 0;
+      const metaHtml = hasCurriculum
+        ? `<span><b>${chCount ?? 0}</b> capítulos</span><span><b>${lessonCount}</b> lecciones</span>`
+        : `<span class="meta-soon">📚 Contenido disponible al inscribirte</span>`;
 
       const mediaHtml = c.thumbnail_url
         ? `<img src="${c.thumbnail_url}" alt="${c.title}" style="width:100%;height:100%;object-fit:contain;">`
@@ -872,7 +862,7 @@
           <div class="course-body">
             <h3><a href="#" onclick="openProduct(event,'${c.id}')" style="color:inherit">${c.title}</a></h3>
             <p>${c.short_description || ''}</p>
-            <div class="course-meta"><span><b>${chCount ?? 0}</b> capítulos</span><span><b>${lessonCount}</b> lecciones</span></div>
+            <div class="course-meta">${metaHtml}</div>
             <div class="course-foot">
               <div class="price">$${(c.price_cents/100).toFixed(0)}<span>&nbsp;USD</span></div>
               <div style="display:flex;gap:10px;">
@@ -1130,17 +1120,18 @@
     document.getElementById('pAccess').textContent = Math.round((course.access_days||90)/30) + ' meses';
 
     const { data: chapters } = await sb.from('chapters').select('*, lessons(id)').eq('course_id', courseId).order('position');
-    document.getElementById('pChapters').textContent = chapters ? chapters.length : 0;
     const totalLessons = chapters ? chapters.reduce((sum,ch)=>sum+(ch.lessons?ch.lessons.length:0),0) : 0;
-    document.getElementById('pLessons').textContent = totalLessons;
+    const hasCurriculum = chapters && chapters.length > 0;
+    document.getElementById('pChapters').textContent = hasCurriculum ? chapters.length : '—';
+    document.getElementById('pLessons').textContent = hasCurriculum ? totalLessons : '—';
 
     const curriculumEl = document.getElementById('pCurriculum');
-    if (chapters && chapters.length){
+    if (hasCurriculum){
       curriculumEl.innerHTML = chapters.map((ch,i) => `
         <div class="curriculum-item"><div class="curriculum-head"><span class="name">${i+1}. ${ch.title}</span><span class="count">${ch.lessons?ch.lessons.length:0} lecciones</span></div></div>
       `).join('');
     } else {
-      curriculumEl.innerHTML = '<p class="p-note">Temario disponible próximamente.</p>';
+      curriculumEl.innerHTML = '<p class="p-note">Estamos terminando de publicar el temario completo, capítulo por capítulo — muy pronto lo vas a ver aquí. Tu acceso incluye las clases en video y los materiales descargables desde el primer día.</p>';
     }
 
     document.getElementById('pAddCartBtn').onclick = () => addToCart('course', course.id, course.title, course.price_cents);
@@ -1178,7 +1169,6 @@
   loadFreeResources();
   loadMaterials();
   loadVideos();
-  loadOverviewLists();
   initCookieBanner();
 
   // ---------------- COOKIES (consentimiento) ----------------
@@ -1198,32 +1188,6 @@
     } catch (e){}
     document.getElementById('cookieBanner').classList.remove('show');
   };
-
-  async function loadOverviewLists(){
-    const { data: courses } = await sb.from('courses').select('title').eq('status','published').order('created_at',{ascending:true}).limit(3);
-    const coursesList = document.getElementById('ovCoursesList');
-    if (courses && courses.length){
-      coursesList.innerHTML = courses.map(c => `<li><a href="#catalogo">${c.title} <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a></li>`).join('');
-    } else {
-      coursesList.innerHTML = '<li style="color:var(--slate);font-size:12.5px;padding:10px 0;">Muy pronto vas a ver aquí nuestros cursos.</li>';
-    }
-
-    const { data: resources } = await sb.from('free_resources').select('title').eq('status','published').neq('content_type','video').order('created_at',{ascending:false}).limit(3);
-    const resourcesList = document.getElementById('ovResourcesList');
-    if (resources && resources.length){
-      resourcesList.innerHTML = resources.map(r => `<li><a href="#recursos">${r.title} <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a></li>`).join('');
-    } else {
-      resourcesList.innerHTML = '<li style="color:var(--slate);font-size:12.5px;padding:10px 0;">Muy pronto vas a tener descargables gratis aquí.</li>';
-    }
-
-    const { data: materials } = await sb.from('materials').select('title').eq('status','published').order('created_at',{ascending:false}).limit(3);
-    const materialsList = document.getElementById('ovMaterialsList');
-    if (materials && materials.length){
-      materialsList.innerHTML = materials.map(m => `<li><a href="#materiales">${m.title} <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></a></li>`).join('');
-    } else {
-      materialsList.innerHTML = '<li style="color:var(--slate);font-size:12.5px;padding:10px 0;">Muy pronto vas a tener materiales de pago aquí.</li>';
-    }
-  }
 </script>
 
 <div id="cookieBanner">
