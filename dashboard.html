@@ -178,7 +178,7 @@
       <div class="progress-label"><span>Tu progreso</span><span id="progressPct">0%</span></div>
       <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%;"></div></div>
     </div>
-    <a href="#" id="examLink" class="nav-item-special" style="display:none;">📝 Exámenes</a>
+    <a href="#" id="examLink" class="nav-item-special" style="display:none;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex:none;"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Exámenes</a>
     <div class="nav-scroll" id="navScroll"></div>
     <div class="sidebar-foot">
       <button class="logout-btn" id="logoutBtn">Cerrar sesión</button>
@@ -191,7 +191,7 @@
 </div>
 
 <!-- Burbuja flotante de Soporte: fija en la esquina, no estorba el contenido -->
-<button type="button" class="support-fab" id="openSupportBtn" title="Soporte" aria-label="Soporte">🆘</button>
+<button type="button" class="support-fab" id="openSupportBtn" title="Soporte" aria-label="Soporte"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex:none;"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/></svg></button>
 
 <!-- MODAL: SOPORTE -->
 <div class="modal-overlay" id="supportModal">
@@ -414,11 +414,11 @@ function renderSidebar(){
 
   allLessons.forEach((item, idx) => {
     if (item.type === 'intro'){
-      html += `<div class="nav-item-special" data-idx="${idx}" onclick="selectItem(${idx})">🎬 ${item.title}</div>`;
+      html += `<div class="nav-item-special" data-idx="${idx}" onclick="selectItem(${idx})"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex:none;"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>${item.title}</div>`;
     } else if (item.type === 'outro'){
       if (chapterOpen) html += `</div></div>`;
       chapterOpen = false;
-      html += `<div class="nav-item-special" data-idx="${idx}" onclick="selectItem(${idx})">🏁 ${item.title}</div>`;
+      html += `<div class="nav-item-special" data-idx="${idx}" onclick="selectItem(${idx})"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex:none;"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>${item.title}</div>`;
     } else {
       if (item.chapterTitle !== lastChapter){
         if (chapterOpen) html += `</div></div>`;
@@ -429,7 +429,7 @@ function renderSidebar(){
           html += `
             <div class="side-chapter" id="sidechapter-intro">
               <div class="side-chapter-head" onclick="toggleSideChapter('intro')">
-                <span class="side-chapter-num">🎬</span>
+                <span class="side-chapter-num"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex:none;"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg></span>
                 <span class="side-chapter-title">Introducción</span>
                 <span class="side-chapter-arrow">▾</span>
               </div>
@@ -451,7 +451,7 @@ function renderSidebar(){
       const isExam = item.content_type === 'chapter_exam';
       html += `
         <div class="lesson-item" data-idx="${idx}" onclick="selectItem(${idx})">
-          <span class="lesson-check ${done?'done':''}">${isExam ? '📝' : (done?'✓':'')}</span>
+          <span class="lesson-check ${done?'done':''}">${isExam ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex:none;"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>' : (done?'✓':'')}</span>
           <span>${item.title}</span>
         </div>`;
     }
@@ -486,7 +486,7 @@ async function setupExamLink(){
   }
   examLinkEl.href = 'examen.html?course=' + currentCourse.id;
   examLinkEl.style.display = 'flex';
-  examLinkEl.textContent = '📝 Exámenes';
+  examLinkEl.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex:none;"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>' + 'Exámenes';
   examLinkEl.classList.remove('locked-nav');
 }
 
@@ -526,7 +526,7 @@ document.getElementById('mobileMenuBtn').addEventListener('click', () => {
 document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
 
 function resourceIcon(rtype){
-  return { document:'📄', image:'🖼️', link:'🔗' }[rtype] || '🔗';
+  return { document:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex:none;"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>', image:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex:none;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>', link:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex:none;"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" y1="12" x2="16" y2="12"/></svg>' }[rtype] || '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;flex:none;"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" y1="12" x2="16" y2="12"/></svg>';
 }
 
 function videoEmbed(url){
@@ -602,7 +602,7 @@ async function renderMain(item){
       <div class="lesson-head"><h1>${item.title}</h1></div>
       <div class="lesson-desc">${item.description || ''}</div>
       <div class="links-card" style="text-align:center;padding:38px 24px;">
-        <div style="font-size:32px;margin-bottom:10px;">📝</div>
+        <div style="width:48px;height:48px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
         <h3 style="margin-bottom:8px;">Examen de práctica — Capítulo ${chapterNum}</h3>
         <p style="color:var(--slate);font-size:13.5px;margin-bottom:20px;">15 preguntas aleatorias de este capítulo, corrección al instante. Puedes repetirlo las veces que quieras.</p>
         <button class="complete-btn" onclick="window.location.href='examen.html?course=${currentCourse.id}&chapter=${chapterNum}'">Comenzar examen del Capítulo ${chapterNum}</button>
